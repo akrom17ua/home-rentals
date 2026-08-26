@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In or Sign Up — Uzbek Rentals</title>
+<script>
+  (function(){
+    var saved = localStorage.getItem('ur-theme');
+    if(saved === 'light' || saved === 'dark'){
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-alt:#F7F7F7;
+    --bg-alt-2:#F0F0F0;
+    --panel:#FFFFFF;
+    --ink:#222222;
+    --ink-soft:#6A6A6A;
+    --ink-faint:#9A9A9A;
+    --line:#EBEBEB;
+    --line-strong:#DDDDDD;
+    --accent:#0F9D8B;
+    --accent-deep:#0B7A6C;
+    --accent-pale:#E3F5F1;
+    --radius-xl:20px;
+    --radius-lg:16px;
+    --radius-md:12px;
+    --radius-full:999px;
+    --shadow-card:0 6px 16px rgba(0,0,0,0.08),0 1px 4px rgba(0,0,0,0.06);
+    --shadow-lift:0 14px 34px -8px rgba(0,0,0,0.18);
+    --nav-bg:rgba(255,255,255,0.92);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F1115; --bg-alt:#15181D; --bg-alt-2:#1B1F25; --panel:#181B20;
+      --ink:#F2F2F2; --ink-soft:#9BA1A8; --ink-faint:#6E747B;
+      --line:#262B32; --line-strong:#333941;
+      --accent:#22C3AC; --accent-deep:#1AA894; --accent-pale:rgba(34,195,172,0.14);
+      --shadow-card:0 6px 20px rgba(0,0,0,0.5);
+      --shadow-lift:0 16px 40px -8px rgba(0,0,0,0.6);
+      --nav-bg:rgba(15,17,21,0.86);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F1115; --bg-alt:#15181D; --bg-alt-2:#1B1F25; --panel:#181B20;
+    --ink:#F2F2F2; --ink-soft:#9BA1A8; --ink-faint:#6E747B;
+    --line:#262B32; --line-strong:#333941;
+    --accent:#22C3AC; --accent-deep:#1AA894; --accent-pale:rgba(34,195,172,0.14);
+    --shadow-card:0 6px 20px rgba(0,0,0,0.5);
+    --shadow-lift:0 16px 40px -8px rgba(0,0,0,0.6);
+    --nav-bg:rgba(15,17,21,0.86);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background .25s ease, color .25s ease;
+  }
+  h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;margin:0;color:var(--ink);letter-spacing:-0.02em;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;}
+  img,svg{display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .eyebrow-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent-pale);color:var(--accent-deep);
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12.5px;
+    padding:8px 14px;border-radius:var(--radius-full);
+  }
+  .eyebrow-pill svg{width:14px;height:14px;}
+
+  /* ===== NAV (shared) ===== */
+  header.navbar{
+    position:sticky;top:0;z-index:60;background:var(--nav-bg);
+    backdrop-filter:blur(12px);border-bottom:1px solid transparent;
+    transition:border-color .2s ease, box-shadow .2s ease, background .25s ease;
+  }
+  header.navbar.scrolled{border-bottom-color:var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03);}
+  .navbar-inner{position:relative;display:flex;align-items:center;justify-content:space-between;height:80px;gap:16px;}
+  .brand{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .brand-mark svg{width:19px;height:19px;color:#fff;}
+  .brand-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;color:var(--ink);white-space:nowrap;}
+  .nav-links{display:flex;align-items:center;gap:30px;font-weight:600;font-size:14.5px;color:var(--ink);}
+  .nav-links a{padding:8px 0;position:relative;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:2px;width:0;height:2px;background:var(--ink);transition:width .2s ease;}
+  .nav-links a:hover::after{width:100%;}
+
+  .nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .host-link{font-weight:600;font-size:14.5px;padding:10px 14px;border-radius:var(--radius-full);white-space:nowrap;}
+  .host-link:hover{background:var(--bg-alt);}
+  .theme-toggle{
+    display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;flex-shrink:0;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .theme-toggle:hover{background:var(--bg-alt);transform:translateY(-1px);}
+  .theme-toggle svg{width:16px;height:16px;}
+  .theme-toggle .icon-moon{display:none;}
+  :root[data-theme="dark"] .theme-toggle .icon-sun{display:none;}
+  :root[data-theme="dark"] .theme-toggle .icon-moon{display:block;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun{display:none;}
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon{display:block;}
+  }
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px;}
+
+  /* ===== AUTH LAYOUT ===== */
+  .auth-shell{display:grid;grid-template-columns:1.05fr 1fr;min-height:calc(100vh - 80px);}
+
+  .auth-visual{
+    position:relative;overflow:hidden;background:var(--accent-pale);
+    padding:64px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .auth-blob{position:absolute;border-radius:40%;filter:blur(0px);opacity:.55;}
+  .auth-blob1{width:340px;height:340px;top:-90px;right:-90px;background:linear-gradient(150deg,#7BA7C2,#3E6B8C);}
+  .auth-blob2{width:260px;height:260px;bottom:-80px;left:-60px;background:linear-gradient(150deg,#E3B77D,#C68F49);}
+  :root[data-theme="dark"] .auth-blob{opacity:.28;}
+  .auth-visual-inner{position:relative;z-index:1;max-width:420px;}
+  .auth-visual-inner h2{font-size:clamp(26px,3vw,32px);margin:18px 0 14px;}
+  .auth-visual-inner p.lead{font-size:15.5px;color:var(--ink-soft);line-height:1.65;margin:0 0 32px;}
+
+  .quote-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);
+    padding:20px;box-shadow:var(--shadow-card);margin-bottom:32px;
+  }
+  .quote-card p{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--ink);}
+  .quote-person{display:flex;align-items:center;gap:10px;}
+  .quote-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(150deg,#C9A66B,#9C7B3E);flex-shrink:0;}
+  .quote-person div h4{font-size:13.5px;margin-bottom:1px;}
+  .quote-person div p{margin:0;font-size:12px;color:var(--ink-soft);}
+
+  .trust-list{display:flex;flex-direction:column;gap:14px;}
+  .trust-list .tbadge{display:flex;align-items:center;gap:12px;font-weight:600;font-size:13.5px;color:var(--ink);}
+  .trust-list .tbadge svg{width:20px;height:20px;color:var(--accent-deep);flex-shrink:0;}
+
+  .auth-form-panel{display:flex;align-items:center;justify-content:center;padding:56px 32px;}
+  .auth-card{width:100%;max-width:400px;}
+  .auth-card-head{margin-bottom:24px;}
+  .auth-card-head h1{font-size:25px;margin-bottom:8px;}
+  .auth-card-head p{color:var(--ink-soft);font-size:14.5px;margin:0;}
+
+  .mode-toggle{display:flex;background:var(--bg-alt);border-radius:var(--radius-full);padding:4px;gap:4px;margin-bottom:28px;}
+  .mode-toggle button{
+    flex:1;padding:11px 10px;border:none;background:none;border-radius:var(--radius-full);
+    font-weight:700;font-size:14px;color:var(--ink-soft);cursor:pointer;
+    transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .mode-toggle button.active{background:var(--panel);color:var(--ink);box-shadow:var(--shadow-card);}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  .field input{
+    width:100%;padding:13px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-md);
+    background:var(--panel);color:var(--ink);font:inherit;font-size:14.5px;outline:none;
+    transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  .field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-pale);}
+  .field input::placeholder{color:var(--ink-faint);}
+  .password-wrap{position:relative;}
+  .password-wrap input{padding-right:44px;}
+  .toggle-visibility{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;
+    cursor:pointer;color:var(--ink-soft);padding:8px;display:flex;align-items:center;justify-content:center;
+  }
+  .toggle-visibility svg{width:18px;height:18px;}
+  .toggle-visibility .icon-eye-off{display:none;}
+  .toggle-visibility.showing .icon-eye{display:none;}
+  .toggle-visibility.showing .icon-eye-off{display:block;}
+
+  #signupFields{display:none;}
+  #signupFields.active{display:block;}
+
+  .trust-note{
+    display:flex;align-items:flex-start;gap:10px;background:var(--accent-pale);color:var(--accent-deep);
+    padding:12px 14px;border-radius:var(--radius-md);font-size:13px;line-height:1.55;margin:4px 0 20px;
+  }
+  .trust-note svg{width:17px;height:17px;flex-shrink:0;margin-top:1px;}
+
+  .btn-primary{
+    width:100%;background:var(--accent);color:#fff;border:none;padding:14px;border-radius:var(--radius-full);
+    font-weight:700;font-size:15px;cursor:pointer;transition:background .15s ease,transform .15s ease;
+  }
+  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px);}
+
+  .divider{display:flex;align-items:center;gap:12px;color:var(--ink-faint);font-size:12.5px;font-weight:600;margin:22px 0;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  .btn-google{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;
+    border:1px solid var(--line-strong);border-radius:var(--radius-full);background:var(--panel);color:var(--ink);
+    font-weight:700;font-size:14.5px;cursor:pointer;transition:background .15s ease;
+  }
+  .btn-google:hover{background:var(--bg-alt);}
+  .btn-google svg{width:18px;height:18px;flex-shrink:0;}
+
+  .switch-line{text-align:center;margin-top:22px;font-size:14px;color:var(--ink-soft);}
+  .switch-line button{background:none;border:none;color:var(--accent-deep);font-weight:700;cursor:pointer;padding:0;font-size:14px;}
+  .switch-line button:hover{text-decoration:underline;}
+
+  .legal-fineprint{text-align:center;margin-top:20px;font-size:12px;color:var(--ink-faint);line-height:1.6;}
+  .legal-fineprint a{color:var(--ink-soft);text-decoration:underline;}
+
+  .form-note{
+    display:none;align-items:center;gap:8px;background:var(--accent-pale);color:var(--accent-deep);
+    font-size:13px;font-weight:600;padding:10px 14px;border-radius:var(--radius-md);margin-bottom:18px;
+  }
+  .form-note.visible{display:flex;}
+  .form-note svg{width:15px;height:15px;flex-shrink:0;}
+
+  /* ===== FOOTER (shared) ===== */
+  footer.site-footer{background:var(--bg-alt);border-top:1px solid var(--line);padding:64px 0 0;}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:48px;}
+  .footer-brand .brand{margin-bottom:14px;}
+  .footer-brand p{font-size:14px;line-height:1.65;color:var(--ink-soft);max-width:280px;margin:0 0 20px;}
+  .footer-social{display:flex;gap:10px;}
+  .footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;transition:background .15s ease, border-color .15s ease;}
+  .footer-social a:hover{background:var(--panel);border-color:var(--ink);}
+  .footer-social svg{width:15px;height:15px;color:var(--ink);}
+  .fcol h4{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:0 0 18px;}
+  .fcol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .fcol ul li a{font-size:14.5px;color:var(--ink-soft);transition:color .15s ease;}
+  .fcol ul li a:hover{color:var(--ink);}
+  .footer-bottom{padding:24px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);}
+  .footer-bottom .legal-links{display:flex;gap:20px;flex-wrap:wrap;}
+  .footer-bottom .legal-links a:hover{color:var(--ink);}
+  .lang-select{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:var(--radius-full);padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink);}
+  .lang-select svg{width:14px;height:14px;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .auth-shell{grid-template-columns:1fr;}
+    .auth-visual{display:none;}
+    .auth-form-panel{padding:48px 24px;}
+  }
+  @media (max-width:920px){
+    .footer-top{grid-template-columns:1fr 1fr;}
+    .footer-brand{grid-column:1/-1;}
+  }
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .host-link{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;animation:none !important;}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <div class="wrap navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      </span>
+      <span class="brand-name">Uzbek Rentals</span>
+    </a>
+
+    <nav id="navLinks" class="nav-links">
+      <a href="listings.html">Listings</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="index.html#list" class="host-link">Become a host</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="auth-shell">
+
+  <div class="auth-visual">
+    <div class="auth-blob auth-blob1"></div>
+    <div class="auth-blob auth-blob2"></div>
+    <div class="auth-visual-inner">
+      <span class="eyebrow-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        2,400+ verified members
+      </span>
+      <h2>Join a rental community built on trust.</h2>
+      <p class="lead">Every host and renter on Uzbek Rentals is ID and phone verified, so you always know who you're dealing with.</p>
+
+      <div class="quote-card">
+        <p>"I found a car within an hour of posting and the renter was already phone-verified. Made the whole thing feel safe."</p>
+        <div class="quote-person">
+          <span class="quote-avatar"></span>
+          <div>
+            <h4>Aziz M.</h4>
+            <p>Host in Seattle, WA</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-list">
+        <div class="tbadge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+          ID-verified hosts & renters
+        </div>
+        <div class="tbadge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+          Secure payments
+        </div>
+        <div class="tbadge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          24/7 Uzbek & English support
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-form-panel">
+    <div class="auth-card">
+
+      <div class="auth-card-head">
+        <h1 id="cardTitle">Welcome back</h1>
+        <p id="cardSub">Log in to manage your bookings and listings.</p>
+      </div>
+
+      <div class="mode-toggle" role="group" aria-label="Log in or sign up">
+        <button type="button" id="tabLogin" class="active" aria-pressed="true">Log In</button>
+        <button type="button" id="tabSignup" aria-pressed="false">Sign Up</button>
+      </div>
+
+      <div class="form-note" id="formNote">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>
+        <span id="formNoteText"></span>
+      </div>
+
+      <form id="authForm" novalidate>
+
+        <div id="signupFields">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" type="text" placeholder="Your full name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel">
+          </div>
+          <div class="trust-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>Verifying your phone number helps build trust across the community — hosts and renters can see you're a real, verified member.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="8">
+            <button type="button" class="toggle-visibility" id="togglePassword" aria-label="Show password">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.94 10.94 0 0112 20c-7 0-10.5-7-10.5-7a19.6 19.6 0 014.22-5.5M9.9 4.24A9.7 9.7 0 0112 4c7 0 10.5 7 10.5 7a19.6 19.6 0 01-2.16 3.19M14.12 14.12a3 3 0 11-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">Log In</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <button type="button" class="btn-google" id="googleBtn">
+        <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C33.6 6 29.1 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.9 18.9 13 24 13c3.1 0 5.8 1.1 8 3l6-6C33.6 6 29.1 4 24 4c-7.6 0-14.1 4.3-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5 0 9.5-1.9 12.9-5l-6-5c-1.9 1.4-4.4 2.3-6.9 2.3-5.2 0-9.6-3.4-11.2-8l-6.5 5C9.8 39.6 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6 5C40.8 35.6 44 30.3 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
+        Continue with Google
+      </button>
+
+      <p class="switch-line" id="switchLine">
+        Don't have an account? <button type="button" id="switchToSignup">Sign up</button>
+      </p>
+
+      <p class="legal-fineprint">By continuing, you agree to Uzbek Rentals' <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="fcol footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
+          <span class="brand-name">Uzbek Rentals</span>
+        </a>
+        <p>A homes & cars marketplace built by and for the Uzbek community across the USA. Verified hosts, honest prices, and support that speaks your language.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4L3 11l6 2.5M21 4l-3.5 16-8-6.5M21 4l-11 9.5"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2a5 5 0 00-5 5v2H6v4h2v7h4v-7h3l1-4h-4V8a1 1 0 011-1h3z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="fcol">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="listings.html">Homes</a></li>
+          <li><a href="listings.html">Cars</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#list">Become a host</a></li>
+        </ul>
+      </div>
+
+      <div class="fcol">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="tel:+18885550199">24/7 support · +1 (888) 555-0199</a></li>
+          <li><a href="mailto:help@uzbekrentals.com">help@uzbekrentals.com</a></li>
+          <li><a href="messages.html">Live chat, in-app</a></li>
+          <li><a href="#">Trust & safety</a></li>
+        </ul>
+      </div>
+
+      <div class="fcol">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Insurance & Guarantees</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Uzbek Rentals, Inc. Built for the community, by the community.</span>
+      <div class="legal-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <div class="lang-select">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18 15 15 0 010-18z"/></svg>
+        English / O'zbek
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---- shared nav / theme behavior ---- */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  const themeToggle = document.getElementById('themeToggle');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  function currentTheme(){
+    const explicit = document.documentElement.getAttribute('data-theme');
+    if(explicit) return explicit;
+    return prefersDark.matches ? 'dark' : 'light';
+  }
+  themeToggle.setAttribute('aria-pressed', currentTheme() === 'dark');
+  themeToggle.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('ur-theme', next);
+    themeToggle.setAttribute('aria-pressed', next === 'dark');
+  });
+
+  /* ---- login / signup mode ---- */
+  const tabLogin = document.getElementById('tabLogin');
+  const tabSignup = document.getElementById('tabSignup');
+  const signupFields = document.getElementById('signupFields');
+  const cardTitle = document.getElementById('cardTitle');
+  const cardSub = document.getElementById('cardSub');
+  const submitBtn = document.getElementById('submitBtn');
+  const switchLine = document.getElementById('switchLine');
+  const fullName = document.getElementById('fullName');
+  const phone = document.getElementById('phone');
+  const password = document.getElementById('password');
+  const formNote = document.getElementById('formNote');
+
+  function setMode(mode){
+    formNote.classList.remove('visible');
+    const isSignup = mode === 'signup';
+    tabLogin.classList.toggle('active', !isSignup);
+    tabSignup.classList.toggle('active', isSignup);
+    tabLogin.setAttribute('aria-pressed', String(!isSignup));
+    tabSignup.setAttribute('aria-pressed', String(isSignup));
+    signupFields.classList.toggle('active', isSignup);
+    fullName.required = isSignup;
+    phone.required = isSignup;
+    password.setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
+
+    if(isSignup){
+      cardTitle.textContent = 'Create your account';
+      cardSub.textContent = 'Join the community — verified hosts and renters welcome.';
+      submitBtn.textContent = 'Create account';
+      switchLine.innerHTML = 'Already have an account? <button type="button" id="switchToLogin">Log in</button>';
+    } else {
+      cardTitle.textContent = 'Welcome back';
+      cardSub.textContent = 'Log in to manage your bookings and listings.';
+      submitBtn.textContent = 'Log In';
+      switchLine.innerHTML = "Don't have an account? <button type=\"button\" id=\"switchToSignup\">Sign up</button>";
+    }
+    bindSwitchLine();
+  }
+
+  function bindSwitchLine(){
+    const toSignup = document.getElementById('switchToSignup');
+    const toLogin = document.getElementById('switchToLogin');
+    if(toSignup) toSignup.addEventListener('click', () => setMode('signup'));
+    if(toLogin) toLogin.addEventListener('click', () => setMode('login'));
+  }
+
+  tabLogin.addEventListener('click', () => setMode('login'));
+  tabSignup.addEventListener('click', () => setMode('signup'));
+  bindSwitchLine();
+
+  /* ---- password visibility ---- */
+  const togglePassword = document.getElementById('togglePassword');
+  togglePassword.addEventListener('click', () => {
+    const showing = password.type === 'text';
+    password.type = showing ? 'password' : 'text';
+    togglePassword.classList.toggle('showing', !showing);
+    togglePassword.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+  });
+
+  /* ---- demo form submit ---- */
+  const authForm = document.getElementById('authForm');
+  const formNoteText = document.getElementById('formNoteText');
+  authForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const isSignup = tabSignup.classList.contains('active');
+    formNoteText.textContent = isSignup
+      ? "This is a demo — no account was actually created."
+      : "This is a demo — no real login occurred.";
+    formNote.classList.add('visible');
+  });
+
+  document.getElementById('googleBtn').addEventListener('click', () => {
+    formNoteText.textContent = "This is a demo — Google sign-in isn't connected yet.";
+    formNote.classList.add('visible');
+  });
+</script>
+
+</body>
+</html>

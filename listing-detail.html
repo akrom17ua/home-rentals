@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cozy 3-Bedroom Home in Sacramento — Uzbek Rentals</title>
+<script>
+  (function(){
+    var saved = localStorage.getItem('ur-theme');
+    if(saved === 'light' || saved === 'dark'){
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-alt:#F7F7F7;
+    --bg-alt-2:#F0F0F0;
+    --panel:#FFFFFF;
+    --ink:#222222;
+    --ink-soft:#6A6A6A;
+    --ink-faint:#9A9A9A;
+    --line:#EBEBEB;
+    --line-strong:#DDDDDD;
+    --accent:#0F9D8B;
+    --accent-deep:#0B7A6C;
+    --accent-pale:#E3F5F1;
+    --radius-xl:20px;
+    --radius-lg:16px;
+    --radius-md:12px;
+    --radius-full:999px;
+    --shadow-card:0 6px 16px rgba(0,0,0,0.08),0 1px 4px rgba(0,0,0,0.06);
+    --shadow-lift:0 14px 34px -8px rgba(0,0,0,0.18);
+    --nav-bg:rgba(255,255,255,0.92);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F1115; --bg-alt:#15181D; --bg-alt-2:#1B1F25; --panel:#181B20;
+      --ink:#F2F2F2; --ink-soft:#9BA1A8; --ink-faint:#6E747B;
+      --line:#262B32; --line-strong:#333941;
+      --accent:#22C3AC; --accent-deep:#1AA894; --accent-pale:rgba(34,195,172,0.14);
+      --shadow-card:0 6px 20px rgba(0,0,0,0.5);
+      --shadow-lift:0 16px 40px -8px rgba(0,0,0,0.6);
+      --nav-bg:rgba(15,17,21,0.86);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F1115; --bg-alt:#15181D; --bg-alt-2:#1B1F25; --panel:#181B20;
+    --ink:#F2F2F2; --ink-soft:#9BA1A8; --ink-faint:#6E747B;
+    --line:#262B32; --line-strong:#333941;
+    --accent:#22C3AC; --accent-deep:#1AA894; --accent-pale:rgba(34,195,172,0.14);
+    --shadow-card:0 6px 20px rgba(0,0,0,0.5);
+    --shadow-lift:0 16px 40px -8px rgba(0,0,0,0.6);
+    --nav-bg:rgba(15,17,21,0.86);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background .25s ease, color .25s ease;
+  }
+  h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;margin:0;color:var(--ink);letter-spacing:-0.02em;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;}
+  img,svg{display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .eyebrow-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent-pale);color:var(--accent-deep);
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12.5px;
+    padding:8px 14px;border-radius:var(--radius-full);
+  }
+  .eyebrow-pill svg{width:14px;height:14px;}
+
+  /* ===== NAV (shared) ===== */
+  header.navbar{
+    position:sticky;top:0;z-index:60;background:var(--nav-bg);
+    backdrop-filter:blur(12px);border-bottom:1px solid transparent;
+    transition:border-color .2s ease, box-shadow .2s ease, background .25s ease;
+  }
+  header.navbar.scrolled{border-bottom-color:var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03);}
+  .navbar-inner{position:relative;display:flex;align-items:center;justify-content:space-between;height:80px;gap:16px;}
+  .brand{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .brand-mark svg{width:19px;height:19px;color:#fff;}
+  .brand-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;color:var(--ink);white-space:nowrap;}
+  .nav-links{display:flex;align-items:center;gap:30px;font-weight:600;font-size:14.5px;color:var(--ink);}
+  .nav-links a{padding:8px 0;position:relative;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:2px;width:0;height:2px;background:var(--ink);transition:width .2s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a.current::after{width:100%;}
+
+  .nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .host-link{font-weight:600;font-size:14.5px;padding:10px 14px;border-radius:var(--radius-full);white-space:nowrap;}
+  .host-link:hover{background:var(--bg-alt);}
+  .theme-toggle{
+    display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;flex-shrink:0;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .theme-toggle:hover{background:var(--bg-alt);transform:translateY(-1px);}
+  .theme-toggle svg{width:16px;height:16px;}
+  .theme-toggle .icon-moon{display:none;}
+  :root[data-theme="dark"] .theme-toggle .icon-sun{display:none;}
+  :root[data-theme="dark"] .theme-toggle .icon-moon{display:block;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun{display:none;}
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon{display:block;}
+  }
+  .menu-pill{
+    display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;
+    border:1px solid var(--line-strong);border-radius:var(--radius-full);background:var(--panel);cursor:pointer;
+    box-shadow:var(--shadow-card);transition:box-shadow .15s ease;
+  }
+  .menu-pill:hover{box-shadow:var(--shadow-lift);}
+  .menu-pill svg{width:15px;height:15px;color:var(--ink);}
+  .menu-pill .avatar{width:26px;height:26px;border-radius:50%;background:var(--ink-soft);color:#fff;display:flex;align-items:center;justify-content:center;}
+  .menu-pill .avatar svg{width:14px;height:14px;color:#fff;}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px;}
+
+  /* ===== DETAIL HEADER ===== */
+  .detail-page{padding:28px 0 120px;}
+  .back-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;color:var(--ink-soft);margin-bottom:18px;transition:color .15s ease;}
+  .back-link:hover{color:var(--ink);}
+  .back-link svg{width:15px;height:15px;}
+  .detail-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px;}
+  .detail-title-row h1{font-size:clamp(24px,3.2vw,34px);margin-bottom:10px;max-width:640px;}
+  .detail-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--ink-soft);font-weight:500;}
+  .detail-meta strong{color:var(--ink);font-weight:700;}
+  .detail-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--ink-faint);flex-shrink:0;}
+  .detail-meta .rating{display:flex;align-items:center;gap:4px;color:var(--ink);font-weight:700;}
+  .detail-meta .rating svg{width:13px;height:13px;color:var(--ink);}
+  .detail-meta .verified-tag{display:inline-flex;align-items:center;gap:5px;color:var(--accent-deep);font-weight:700;}
+  .detail-meta .verified-tag svg{width:13px;height:13px;}
+  .detail-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .ghost-btn{
+    display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:var(--panel);
+    color:var(--ink);padding:9px 15px;border-radius:var(--radius-full);font-weight:700;font-size:13.5px;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .ghost-btn:hover{background:var(--bg-alt);}
+  .ghost-btn svg{width:15px;height:15px;}
+  .ghost-btn.saved svg{fill:var(--accent);stroke:var(--accent);}
+
+  /* ===== GALLERY ===== */
+  .gallery{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:repeat(2,1fr);
+    gap:8px;border-radius:var(--radius-xl);overflow:hidden;aspect-ratio:2.1/1;margin-bottom:36px;
+    position:relative;
+  }
+  .gallery-main{grid-row:1/3;grid-column:1;position:relative;cursor:pointer;}
+  .gallery-thumb{position:relative;cursor:pointer;}
+  .gallery-img{
+    position:absolute;inset:0;background:var(--bg-alt-2);
+    transition:filter .15s ease;overflow:hidden;
+  }
+  .gallery-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .gallery-img::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg, rgba(255,255,255,.2), transparent 55%);}
+  .gallery-thumb:hover .gallery-img, .gallery-main:hover .gallery-img{filter:brightness(0.92);}
+  .gallery-thumb.active .gallery-img{outline:3px solid var(--accent);outline-offset:-3px;}
+  .gallery-label{
+    position:absolute;bottom:10px;left:10px;z-index:1;background:rgba(0,0,0,.5);color:#fff;
+    font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:var(--radius-full);
+  }
+  .show-all-photos{
+    position:absolute;bottom:16px;right:16px;z-index:2;display:flex;align-items:center;gap:7px;
+    background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:9px 15px;
+    border-radius:var(--radius-full);box-shadow:var(--shadow-card);border:1px solid var(--line);
+  }
+  .show-all-photos svg{width:15px;height:15px;}
+
+  /* ===== BODY LAYOUT ===== */
+  .detail-layout{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:start;}
+  .detail-main > section{padding:28px 0;border-top:1px solid var(--line);}
+  .detail-main > section:first-child{padding-top:0;border-top:none;}
+
+  .host-row{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .host-info{display:flex;align-items:center;gap:14px;}
+  .host-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(150deg,#C9A66B,#9C7B3E);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
+  .host-avatar svg{width:24px;height:24px;}
+  .host-info h3{font-size:16px;margin-bottom:3px;}
+  .host-info p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+  .host-badge{display:inline-flex;align-items:center;gap:5px;color:var(--accent-deep);font-weight:700;font-size:12.5px;margin-top:4px;}
+  .host-badge svg{width:12px;height:12px;}
+
+  .highlight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .highlight{display:flex;flex-direction:column;gap:10px;}
+  .highlight .icon-circle{width:42px;height:42px;border-radius:50%;background:var(--accent-pale);color:var(--accent-deep);display:flex;align-items:center;justify-content:center;}
+  .highlight .icon-circle svg{width:19px;height:19px;}
+  .highlight h4{font-size:14px;font-weight:700;color:var(--ink);margin:0;}
+  .highlight p{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.5;}
+
+  .detail-main h2{font-size:19px;margin-bottom:16px;}
+  .description p{font-size:15px;line-height:1.7;color:var(--ink-soft);margin:0 0 14px;}
+  .description p:last-child{margin-bottom:0;}
+
+  .amenities-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;}
+  .amenity{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--ink);}
+  .amenity svg{width:19px;height:19px;color:var(--ink-soft);flex-shrink:0;}
+
+  .map-placeholder{
+    position:relative;height:220px;border-radius:var(--radius-lg);overflow:hidden;
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0/28px 28px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/28px 28px,
+      var(--bg-alt);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .map-pin{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .map-pin .pin-icon{width:40px;height:40px;border-radius:50% 50% 50% 0;background:var(--accent);transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-card);}
+  .map-pin .pin-icon svg{width:18px;height:18px;color:#fff;transform:rotate(45deg);}
+  .map-pin span{font-size:13px;font-weight:700;color:var(--ink);background:var(--panel);padding:6px 12px;border-radius:var(--radius-full);box-shadow:var(--shadow-card);}
+
+  .reviews-summary{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+  .reviews-summary .big-rating{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:26px;display:flex;align-items:center;gap:8px;}
+  .reviews-summary .big-rating svg{width:20px;height:20px;}
+  .reviews-summary p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+  .review-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .review-card{display:flex;flex-direction:column;gap:8px;}
+  .review-head{display:flex;align-items:center;gap:10px;}
+  .review-avatar{width:38px;height:38px;border-radius:50%;background:var(--ink-soft);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .review-avatar svg{width:17px;height:17px;}
+  .review-head h4{font-size:14px;margin-bottom:2px;}
+  .review-head p{margin:0;font-size:12px;color:var(--ink-faint);}
+  .review-card .stars{display:flex;gap:2px;color:var(--ink);}
+  .review-card .stars svg{width:12px;height:12px;}
+  .review-card p.text{margin:0;font-size:14px;line-height:1.6;color:var(--ink-soft);}
+  .show-more-reviews{margin-top:22px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px;}
+  .show-more-reviews svg{width:14px;height:14px;}
+
+  /* ===== BOOKING CARD ===== */
+  .booking-card{
+    position:sticky;top:96px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-xl);
+    padding:24px;box-shadow:var(--shadow-lift);
+  }
+  .booking-price{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;}
+  .booking-price .amount{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:24px;}
+  .booking-price .amount span{font-family:'Inter',sans-serif;font-weight:500;font-size:14px;color:var(--ink-soft);}
+  .booking-price .rating{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink);}
+  .booking-price .rating svg{width:12.5px;height:12.5px;}
+
+  .booking-fields{border:1px solid var(--line-strong);border-radius:var(--radius-md);overflow:hidden;margin-bottom:14px;}
+  .booking-fields-row{display:grid;grid-template-columns:1fr 1fr;}
+  .booking-field{padding:10px 14px;border-right:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);}
+  .booking-field:nth-child(2){border-right:none;}
+  .booking-field label{display:block;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);margin-bottom:3px;}
+  .booking-field input, .booking-field select{
+    border:none;background:transparent;width:100%;font:inherit;font-size:13.5px;color:var(--ink);padding:0;outline:none;
+  }
+  .booking-field-full{padding:10px 14px;}
+  .booking-field-full:last-child{border-bottom:none;}
+
+  .btn-book{
+    width:100%;background:var(--accent);color:#fff;border:none;padding:15px;border-radius:var(--radius-full);
+    font-weight:700;font-size:15.5px;cursor:pointer;transition:background .15s ease,transform .15s ease;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn-book:hover{background:var(--accent-deep);transform:translateY(-1px);}
+  .btn-book svg{width:16px;height:16px;}
+  .booking-note{text-align:center;font-size:12.5px;color:var(--ink-soft);margin:12px 0 18px;}
+
+  .price-breakdown{display:flex;flex-direction:column;gap:12px;}
+  .price-breakdown .row{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);}
+  .price-breakdown .row span:last-child{color:var(--ink);font-weight:600;}
+  .price-breakdown .row.total{border-top:1px solid var(--line);padding-top:12px;font-weight:700;color:var(--ink);}
+  .price-breakdown .row.total span:last-child{font-weight:800;}
+
+  /* ===== STICKY MOBILE BOOK BAR ===== */
+  .mobile-book-bar{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    background:var(--nav-bg);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    padding:14px 20px;align-items:center;justify-content:space-between;gap:16px;
+    box-shadow:0 -6px 20px rgba(0,0,0,.08);
+  }
+  .mobile-book-bar .mb-price{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;}
+  .mobile-book-bar .mb-price span{font-family:'Inter',sans-serif;font-weight:500;font-size:12.5px;color:var(--ink-soft);}
+  .mobile-book-bar .mb-price .mb-sub{display:block;font-size:11.5px;font-weight:600;color:var(--ink-soft);text-decoration:underline;margin-top:1px;}
+  .mobile-book-bar .btn-book{width:auto;padding:13px 24px;flex-shrink:0;}
+
+  /* ===== FOOTER (shared) ===== */
+  footer.site-footer{background:var(--bg-alt);border-top:1px solid var(--line);padding:64px 0 0;margin-top:96px;}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:48px;}
+  .footer-brand .brand{margin-bottom:14px;}
+  .footer-brand p{font-size:14px;line-height:1.65;color:var(--ink-soft);max-width:280px;margin:0 0 20px;}
+  .footer-social{display:flex;gap:10px;}
+  .footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;transition:background .15s ease, border-color .15s ease;}
+  .footer-social a:hover{background:var(--panel);border-color:var(--ink);}
+  .footer-social svg{width:15px;height:15px;color:var(--ink);}
+  .fcol h4{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:0 0 18px;}
+  .fcol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .fcol ul li a{font-size:14.5px;color:var(--ink-soft);transition:color .15s ease;}
+  .fcol ul li a:hover{color:var(--ink);}
+  .footer-bottom{padding:24px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);}
+  .footer-bottom .legal-links{display:flex;gap:20px;flex-wrap:wrap;}
+  .footer-bottom .legal-links a:hover{color:var(--ink);}
+  .lang-select{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:var(--radius-full);padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink);}
+  .lang-select svg{width:14px;height:14px;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:980px){
+    .detail-layout{grid-template-columns:1fr;}
+    .booking-card{position:static;box-shadow:var(--shadow-card);}
+    .mobile-book-bar{display:flex;}
+    .detail-page{padding-bottom:96px;}
+  }
+  @media (max-width:920px){
+    .highlight-grid{grid-template-columns:1fr 1fr;}
+    .amenities-grid{grid-template-columns:1fr;}
+    .review-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+    .footer-brand{grid-column:1/-1;}
+  }
+  @media (max-width:860px){
+    .nav-links{position:fixed;top:80px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;gap:0;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .25s ease;}
+    .nav-links.open{max-height:320px;}
+    .nav-links a{width:100%;padding:14px 32px;border-bottom:1px solid var(--line);}
+    .nav-toggle{display:block;}
+    .host-link{display:none;}
+    .gallery{grid-template-columns:1.4fr 1fr;grid-template-rows:repeat(4,1fr);aspect-ratio:auto;height:340px;}
+    .gallery-thumb:nth-child(4),.gallery-thumb:nth-child(5){display:none;}
+  }
+  @media (max-width:600px){
+    .detail-title-row{flex-direction:column;}
+    .detail-actions{align-self:flex-start;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;animation:none !important;}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <div class="wrap navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      </span>
+      <span class="brand-name">Uzbek Rentals</span>
+    </a>
+
+    <nav id="navLinks" class="nav-links">
+      <a href="listings.html" class="current">Listings</a>
+      <a href="messages.html">Messages</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="index.html#list" class="host-link">Become a host</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>
+      </button>
+      <a href="auth.html" class="menu-pill" aria-label="Log in or sign up">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="detail-page">
+  <div class="wrap">
+
+    <a href="listings.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to listings
+    </a>
+
+    <div class="detail-title-row">
+      <div>
+        <h1>Cozy 3-Bedroom Home in Sacramento</h1>
+        <div class="detail-meta">
+          <span class="rating">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+            4.88
+          </span>
+          <span>&middot;</span>
+          <span><strong>36 reviews</strong></span>
+          <span class="dot"></span>
+          <span>Sacramento, CA</span>
+          <span class="dot"></span>
+          <span class="verified-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+            Verified host
+          </span>
+        </div>
+      </div>
+      <div class="detail-actions">
+        <button class="ghost-btn" id="shareBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-3.9M8.6 13.5l6.8 3.9"/></svg>
+          Share
+        </button>
+        <button class="ghost-btn" id="saveBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg>
+          Save
+        </button>
+      </div>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <div class="gallery-main" data-src="https://images.pexels.com/photos/17240696/pexels-photo-17240696.jpeg?auto=compress&cs=tinysrgb&w=1600" data-label="Backyard & patio">
+        <div class="gallery-img" id="mainImg">
+          <img src="https://images.pexels.com/photos/17240696/pexels-photo-17240696.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Backyard and patio" id="mainImgEl">
+        </div>
+        <span class="gallery-label" id="mainImgLabel">Backyard & patio</span>
+      </div>
+      <div class="gallery-thumb active" data-src="https://images.pexels.com/photos/17240696/pexels-photo-17240696.jpeg?auto=compress&cs=tinysrgb&w=1600" data-label="Backyard & patio">
+        <div class="gallery-img"><img src="https://images.pexels.com/photos/17240696/pexels-photo-17240696.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Backyard and patio thumbnail" loading="lazy"></div>
+      </div>
+      <div class="gallery-thumb" data-src="https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=1600" data-label="Living room">
+        <div class="gallery-img"><img src="https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Living room thumbnail" loading="lazy"></div>
+      </div>
+      <div class="gallery-thumb" data-src="https://images.pexels.com/photos/3933240/pexels-photo-3933240.jpeg?auto=compress&cs=tinysrgb&w=1600" data-label="Primary bedroom">
+        <div class="gallery-img"><img src="https://images.pexels.com/photos/3933240/pexels-photo-3933240.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Primary bedroom thumbnail" loading="lazy"></div>
+      </div>
+      <div class="gallery-thumb" data-src="https://images.pexels.com/photos/6301168/pexels-photo-6301168.jpeg?auto=compress&cs=tinysrgb&w=1600" data-label="Kitchen">
+        <div class="gallery-img"><img src="https://images.pexels.com/photos/6301168/pexels-photo-6301168.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Kitchen thumbnail" loading="lazy"></div>
+        <button class="show-all-photos" id="showAllPhotos" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 4-4 5 5"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>
+          Show all photos
+        </button>
+      </div>
+    </div>
+
+    <div class="detail-layout">
+      <div class="detail-main">
+
+        <section>
+          <div class="host-row">
+            <div class="host-info">
+              <div class="host-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></div>
+              <div>
+                <h3>Hosted by Dilnoza</h3>
+                <p>Entire home · 3 bedrooms · 2 baths · Sleeps 6</p>
+                <span class="host-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                  ID verified · Hosting since 2022
+                </span>
+              </div>
+            </div>
+            <a class="ghost-btn" href="messages.html?host=dilnoza&listing=Cozy%203-Bedroom%20Home%20in%20Sacramento">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              Message host
+            </a>
+          </div>
+        </section>
+
+        <section>
+          <div class="highlight-grid">
+            <div class="highlight">
+              <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+              <h4>Entire home</h4>
+              <p>You'll have the whole house to yourselves.</p>
+            </div>
+            <div class="highlight">
+              <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="8" rx="1.5"/><path d="M5 10V7a2 2 0 012-2h2a2 2 0 012 2v3M13 10V8a2 2 0 012-2h2a2 2 0 012 2v2"/><path d="M3 18v2M21 18v2"/></svg></div>
+              <h4>3 bedrooms, 2 baths</h4>
+              <p>Two queen rooms and a twin room, plus a full backyard.</p>
+            </div>
+            <div class="highlight">
+              <div class="icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+              <h4>Great location</h4>
+              <p>10 minutes from downtown Sacramento, quiet residential street.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="description">
+          <h2>About this home</h2>
+          <p>Settle into this bright, family-friendly house tucked into a quiet Sacramento neighborhood. With three comfortable bedrooms and a fully fenced backyard, it's an easy fit for families, small groups, or a few friends who want space to spread out without giving up a homey feel.</p>
+          <p>The open kitchen and living area make it simple to cook together and unwind after a day of exploring, and the backyard patio is perfect for morning coffee or an evening barbecue. Hosted by a longtime member of the Uzbek Rentals community, this home has been welcoming guests since 2022.</p>
+        </section>
+
+        <section>
+          <h2>What this place offers</h2>
+          <div class="amenities-grid">
+            <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a11 11 0 0114 0M8 16a6.5 6.5 0 018 0M12 19.5h.01"/></svg>Free wifi</div>
+            <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l2-6a2 2 0 012-2h10a2 2 0 012 2l2 6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 13h18v4H3z"/></svg>Free parking on premises</div>
+            <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 8v10a2 2 0 002 2h12a2 2 0 002-2V8M9 8V6a3 3 0 016 0v2"/></svg>Full kitchen</div>
+            <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v4M16 3v4M4 9h16M4 5h16v16H4z"/></svg>Fenced backyard & patio</div>
+            <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>Smart TV</div>
+            <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 7h.01M12 7h.01"/></svg>Washer & dryer</div>
+            <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>Air conditioning & heating</div>
+            <div class="amenity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>24/7 self check-in</div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Where you'll be</h2>
+          <div class="map-placeholder">
+            <div class="map-pin">
+              <div class="pin-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+              <span>Sacramento, CA</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="reviews-summary">
+            <span class="big-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.88</span>
+            <p>36 reviews · Sacramento, CA</p>
+          </div>
+          <div class="review-grid">
+            <div class="review-card">
+              <div class="review-head">
+                <div class="review-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></div>
+                <div>
+                  <h4>Aziza</h4>
+                  <p>July 2026</p>
+                </div>
+              </div>
+              <div class="stars">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+              </div>
+              <p class="text">Spacious, clean, and exactly as pictured. The backyard was perfect for our family gathering and Dilnoza was quick to respond to every message.</p>
+            </div>
+            <div class="review-card">
+              <div class="review-head">
+                <div class="review-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></div>
+                <div>
+                  <h4>Jonathan</h4>
+                  <p>June 2026</p>
+                </div>
+              </div>
+              <div class="stars">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+              </div>
+              <p class="text">Great value for a 3-bedroom this close to downtown. Check-in was seamless and the kitchen had everything we needed.</p>
+            </div>
+          </div>
+          <a href="#" class="show-more-reviews">Show all 36 reviews
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </section>
+
+      </div>
+
+      <aside>
+        <div class="booking-card">
+          <div class="booking-price">
+            <span class="amount">$120 <span>/ night</span></span>
+            <span class="rating">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>
+              4.88 · 36 reviews
+            </span>
+          </div>
+
+          <div class="booking-fields">
+            <div class="booking-fields-row">
+              <div class="booking-field">
+                <label for="checkIn">Check-in</label>
+                <input id="checkIn" type="text" placeholder="Add date">
+              </div>
+              <div class="booking-field">
+                <label for="checkOut">Checkout</label>
+                <input id="checkOut" type="text" placeholder="Add date">
+              </div>
+            </div>
+            <div class="booking-field-full">
+              <label for="guests">Guests</label>
+              <select id="guests">
+                <option>1 guest</option>
+                <option>2 guests</option>
+                <option selected>4 guests</option>
+                <option>6 guests</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn-book" id="bookNowBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            Book Now
+          </button>
+          <p class="booking-note">You won't be charged yet</p>
+
+          <div class="price-breakdown">
+            <div class="row"><span>$120 x 5 nights</span><span>$600</span></div>
+            <div class="row"><span>Cleaning fee</span><span>$60</span></div>
+            <div class="row"><span>Service fee</span><span>$54</span></div>
+            <div class="row total"><span>Total</span><span>$714</span></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<div class="mobile-book-bar" id="mobileBookBar">
+  <div class="mb-price">$120 <span>/ night</span><span class="mb-sub">4.88 · 36 reviews</span></div>
+  <button class="btn-book" id="mobileBookBtn" type="button">Book Now</button>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="fcol footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
+          <span class="brand-name">Uzbek Rentals</span>
+        </a>
+        <p>A homes & cars marketplace built by and for the Uzbek community across the USA. Verified hosts, honest prices, and support that speaks your language.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4L3 11l6 2.5M21 4l-3.5 16-8-6.5M21 4l-11 9.5"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2a5 5 0 00-5 5v2H6v4h2v7h4v-7h3l1-4h-4V8a1 1 0 011-1h3z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="fcol">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="listings.html">Homes</a></li>
+          <li><a href="listings.html">Cars</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#list">Become a host</a></li>
+        </ul>
+      </div>
+
+      <div class="fcol">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="tel:+18885550199">24/7 support · +1 (888) 555-0199</a></li>
+          <li><a href="mailto:help@uzbekrentals.com">help@uzbekrentals.com</a></li>
+          <li><a href="messages.html">Live chat, in-app</a></li>
+          <li><a href="#">Trust & safety</a></li>
+        </ul>
+      </div>
+
+      <div class="fcol">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Insurance & Guarantees</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Uzbek Rentals, Inc. Built for the community, by the community.</span>
+      <div class="legal-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <div class="lang-select">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18 15 15 0 010-18z"/></svg>
+        English / O'zbek
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---- shared nav / theme behavior ---- */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  const themeToggle = document.getElementById('themeToggle');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  function currentTheme(){
+    const explicit = document.documentElement.getAttribute('data-theme');
+    if(explicit) return explicit;
+    return prefersDark.matches ? 'dark' : 'light';
+  }
+  themeToggle.setAttribute('aria-pressed', currentTheme() === 'dark');
+  themeToggle.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('ur-theme', next);
+    themeToggle.setAttribute('aria-pressed', next === 'dark');
+  });
+
+  /* ---- save / share ---- */
+  document.getElementById('saveBtn').addEventListener('click', function(){
+    this.classList.toggle('saved');
+  });
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({ title: document.title, url: window.location.href }).catch(()=>{});
+    }
+  });
+
+  /* ---- gallery: click a thumbnail to swap the main image ---- */
+  const mainImgEl = document.getElementById('mainImgEl');
+  const mainImgLabel = document.getElementById('mainImgLabel');
+  const thumbs = document.querySelectorAll('.gallery-thumb');
+  thumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      mainImgEl.src = thumb.dataset.src;
+      mainImgEl.alt = thumb.dataset.label;
+      mainImgLabel.textContent = thumb.dataset.label;
+      thumbs.forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+    });
+  });
+
+  /* ---- book now (main card + mobile bar both trigger the same action) ---- */
+  function goToBooking(){
+    document.querySelector('.booking-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.getElementById('bookNowBtn').addEventListener('click', goToBooking);
+  document.getElementById('mobileBookBtn').addEventListener('click', goToBooking);
+</script>
+
+</body>
+</html>

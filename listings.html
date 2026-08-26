@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listings — Uzbek Rentals</title>
+<script>
+  (function(){
+    var saved = localStorage.getItem('ur-theme');
+    if(saved === 'light' || saved === 'dark'){
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-alt:#F7F7F7;
+    --bg-alt-2:#F0F0F0;
+    --panel:#FFFFFF;
+    --ink:#222222;
+    --ink-soft:#6A6A6A;
+    --ink-faint:#9A9A9A;
+    --line:#EBEBEB;
+    --line-strong:#DDDDDD;
+    --accent:#0F9D8B;
+    --accent-deep:#0B7A6C;
+    --accent-pale:#E3F5F1;
+    --radius-xl:20px;
+    --radius-lg:16px;
+    --radius-md:12px;
+    --radius-full:999px;
+    --shadow-card:0 6px 16px rgba(0,0,0,0.08),0 1px 4px rgba(0,0,0,0.06);
+    --shadow-lift:0 14px 34px -8px rgba(0,0,0,0.18);
+    --nav-bg:rgba(255,255,255,0.92);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F1115; --bg-alt:#15181D; --bg-alt-2:#1B1F25; --panel:#181B20;
+      --ink:#F2F2F2; --ink-soft:#9BA1A8; --ink-faint:#6E747B;
+      --line:#262B32; --line-strong:#333941;
+      --accent:#22C3AC; --accent-deep:#1AA894; --accent-pale:rgba(34,195,172,0.14);
+      --shadow-card:0 6px 20px rgba(0,0,0,0.5);
+      --shadow-lift:0 16px 40px -8px rgba(0,0,0,0.6);
+      --nav-bg:rgba(15,17,21,0.86);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F1115; --bg-alt:#15181D; --bg-alt-2:#1B1F25; --panel:#181B20;
+    --ink:#F2F2F2; --ink-soft:#9BA1A8; --ink-faint:#6E747B;
+    --line:#262B32; --line-strong:#333941;
+    --accent:#22C3AC; --accent-deep:#1AA894; --accent-pale:rgba(34,195,172,0.14);
+    --shadow-card:0 6px 20px rgba(0,0,0,0.5);
+    --shadow-lift:0 16px 40px -8px rgba(0,0,0,0.6);
+    --nav-bg:rgba(15,17,21,0.86);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background .25s ease, color .25s ease;
+  }
+  h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;margin:0;color:var(--ink);letter-spacing:-0.02em;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;}
+  img,svg{display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .eyebrow-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent-pale);color:var(--accent-deep);
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12.5px;
+    padding:8px 14px;border-radius:var(--radius-full);
+  }
+  .eyebrow-pill svg{width:14px;height:14px;}
+
+  /* ===== NAV (shared) ===== */
+  header.navbar{
+    position:sticky;top:0;z-index:60;background:var(--nav-bg);
+    backdrop-filter:blur(12px);border-bottom:1px solid transparent;
+    transition:border-color .2s ease, box-shadow .2s ease, background .25s ease;
+  }
+  header.navbar.scrolled{border-bottom-color:var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03);}
+  .navbar-inner{position:relative;display:flex;align-items:center;justify-content:space-between;height:80px;gap:16px;}
+  .brand{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .brand-mark svg{width:19px;height:19px;color:#fff;}
+  .brand-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;color:var(--ink);white-space:nowrap;}
+  .nav-links{display:flex;align-items:center;gap:30px;font-weight:600;font-size:14.5px;color:var(--ink);}
+  .nav-links a{padding:8px 0;position:relative;}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:2px;width:0;height:2px;background:var(--ink);transition:width .2s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a.current::after{width:100%;}
+
+  .nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .host-link{font-weight:600;font-size:14.5px;padding:10px 14px;border-radius:var(--radius-full);white-space:nowrap;}
+  .host-link:hover{background:var(--bg-alt);}
+  .theme-toggle{
+    display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;flex-shrink:0;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .theme-toggle:hover{background:var(--bg-alt);transform:translateY(-1px);}
+  .theme-toggle svg{width:16px;height:16px;}
+  .theme-toggle .icon-moon{display:none;}
+  :root[data-theme="dark"] .theme-toggle .icon-sun{display:none;}
+  :root[data-theme="dark"] .theme-toggle .icon-moon{display:block;}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun{display:none;}
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon{display:block;}
+  }
+  .menu-pill{
+    display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;
+    border:1px solid var(--line-strong);border-radius:var(--radius-full);background:var(--panel);cursor:pointer;
+    box-shadow:var(--shadow-card);transition:box-shadow .15s ease;
+  }
+  .menu-pill:hover{box-shadow:var(--shadow-lift);}
+  .menu-pill svg{width:15px;height:15px;color:var(--ink);}
+  .menu-pill .avatar{width:26px;height:26px;border-radius:50%;background:var(--ink-soft);color:#fff;display:flex;align-items:center;justify-content:center;}
+  .menu-pill .avatar svg{width:14px;height:14px;color:#fff;}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px;}
+
+  /* ===== PAGE HEADER ===== */
+  .page-header{padding:48px 0 32px;}
+  .page-header h1{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px;}
+  .page-header p{font-size:16px;color:var(--ink-soft);max-width:520px;}
+
+  /* ===== LISTINGS LAYOUT ===== */
+  .listings-page{padding:0 0 96px;}
+  .listings-layout{display:grid;grid-template-columns:272px 1fr;gap:40px;align-items:start;}
+
+  /* --- Filter sidebar --- */
+  .filters-sidebar{
+    position:sticky;top:96px;background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius-xl);padding:26px 24px 24px;box-shadow:var(--shadow-card);
+  }
+  .filters-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+  .filters-head h2{font-size:17px;}
+  .clear-filters{font-size:13px;font-weight:700;color:var(--ink-soft);border-bottom:1px solid transparent;transition:color .15s ease,border-color .15s ease;cursor:pointer;background:none;border-width:0 0 1px;padding:0;}
+  .clear-filters:hover{color:var(--ink);border-color:var(--ink);}
+  .filter-section{padding:20px 0;border-top:1px solid var(--line);}
+  .filter-section:first-of-type{border-top:none;padding-top:14px;}
+  .filter-label{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;display:block;}
+
+  .type-toggle{display:flex;background:var(--bg-alt);border-radius:var(--radius-full);padding:4px;gap:4px;}
+  .type-toggle button{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 10px;border:none;background:none;border-radius:var(--radius-full);
+    font-weight:700;font-size:13.5px;color:var(--ink-soft);cursor:pointer;
+    transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .type-toggle button svg{width:16px;height:16px;}
+  .type-toggle button.active{background:var(--panel);color:var(--ink);box-shadow:var(--shadow-card);}
+
+  .select-wrap{position:relative;}
+  .select-wrap select{
+    width:100%;appearance:none;-webkit-appearance:none;-moz-appearance:none;
+    padding:12px 38px 12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-md);
+    background:var(--panel);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+  }
+  .select-wrap svg.chev-ic{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--ink-soft);pointer-events:none;}
+
+  .price-values{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;}
+  .price-values .val{font-size:14.5px;font-weight:700;color:var(--ink);}
+  .price-values .sep{font-size:13px;color:var(--ink-faint);padding:0 6px;}
+  .range-slider{position:relative;height:20px;margin-top:4px;}
+  .range-track{position:absolute;left:0;right:0;top:8px;height:4px;border-radius:2px;background:var(--line-strong);}
+  .range-track-fill{position:absolute;top:8px;height:4px;border-radius:2px;background:var(--accent);}
+  .range-slider input[type=range]{
+    position:absolute;left:0;right:0;top:0;width:100%;height:20px;margin:0;
+    background:none;pointer-events:none;-webkit-appearance:none;appearance:none;
+  }
+  .range-slider input[type=range]::-webkit-slider-runnable-track{height:20px;background:transparent;}
+  .range-slider input[type=range]::-webkit-slider-thumb{
+    pointer-events:auto;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+    background:#fff;border:2px solid var(--accent);box-shadow:var(--shadow-card);cursor:pointer;margin-top:1px;
+  }
+  .range-slider input[type=range]::-moz-range-track{height:4px;background:transparent;}
+  .range-slider input[type=range]::-moz-range-thumb{
+    pointer-events:auto;width:18px;height:18px;border-radius:50%;
+    background:#fff;border:2px solid var(--accent);box-shadow:var(--shadow-card);cursor:pointer;
+  }
+
+  .check-row{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);user-select:none;}
+  .check-row input{position:absolute;opacity:0;width:0;height:0;}
+  .check-box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s ease,border-color .15s ease;}
+  .check-box svg{width:12px;height:12px;color:#fff;opacity:0;transition:opacity .1s ease;}
+  .check-row input:checked + .check-box{background:var(--accent);border-color:var(--accent);}
+  .check-row input:checked + .check-box svg{opacity:1;}
+  .check-row input:focus-visible + .check-box{outline:2px solid var(--accent);outline-offset:2px;}
+  .check-sub{font-size:12.5px;color:var(--ink-soft);font-weight:500;margin:6px 0 0 30px;}
+
+  /* --- Results --- */
+  .results-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+  .results-count{font-size:14.5px;color:var(--ink-soft);}
+  .results-count strong{color:var(--ink);font-weight:700;}
+  .active-chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{display:flex;align-items:center;gap:6px;background:var(--accent-pale);color:var(--accent-deep);font-weight:700;font-size:12.5px;padding:6px 10px 6px 12px;border-radius:var(--radius-full);}
+  .chip button{background:none;border:none;color:inherit;cursor:pointer;display:flex;padding:0;}
+  .chip svg{width:12px;height:12px;}
+
+  .listing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:32px 24px;}
+  .listing-card{cursor:pointer;}
+  .listing-card.is-hidden{display:none;}
+  .card-media{
+    position:relative;aspect-ratio:1/1;border-radius:var(--radius-lg);overflow:hidden;
+    background:var(--bg-alt-2);
+  }
+  .card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg, rgba(255,255,255,.22), transparent 55%);}
+  .listing-card:hover .card-media{box-shadow:var(--shadow-lift);}
+  .media-badge{
+    position:absolute;top:12px;left:12px;z-index:1;background:#fff;color:var(--ink);
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:11px;
+    padding:6px 11px;border-radius:var(--radius-full);
+  }
+  .media-badge.verified{display:flex;align-items:center;gap:4px;background:var(--accent);color:#fff;}
+  .media-badge.verified svg{width:11px;height:11px;}
+  .badge-stack{position:absolute;top:12px;left:12px;z-index:1;display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+  .badge-stack .media-badge{position:static;}
+  .fav-btn{
+    position:absolute;top:10px;right:10px;z-index:1;width:30px;height:30px;border-radius:50%;
+    border:none;cursor:pointer;background:rgba(0,0,0,.24);display:flex;align-items:center;justify-content:center;
+    transition:transform .15s ease;
+  }
+  .fav-btn:hover{transform:scale(1.1);}
+  .fav-btn svg{width:16px;height:16px;color:#fff;stroke:#fff;stroke-width:2;fill:none;transition:fill .15s ease;}
+  .fav-btn.saved svg{fill:var(--accent);stroke:var(--accent);}
+  .card-info{padding-top:12px;}
+  .card-row1{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+  .card-row1 h3{font-family:'Inter',sans-serif;font-weight:600;font-size:15px;color:var(--ink);margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .card-rating{display:flex;align-items:center;gap:4px;font-size:13.5px;font-weight:600;color:var(--ink);flex-shrink:0;}
+  .card-rating svg{width:12.5px;height:12.5px;color:var(--ink);}
+  .card-sub{margin:3px 0 5px;font-size:13.5px;color:var(--ink-soft);}
+  .card-price{font-size:14.5px;color:var(--ink);}
+  .card-price strong{font-weight:700;}
+
+  .empty-state{
+    grid-column:1/-1;text-align:center;padding:72px 32px;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-xl);
+    box-shadow:var(--shadow-card);color:var(--ink-soft);
+  }
+  .empty-visual{position:relative;width:84px;height:84px;margin:0 auto 22px;}
+  .empty-visual .ring{position:absolute;inset:0;border-radius:50%;background:var(--accent-pale);}
+  .empty-visual .ring2{position:absolute;inset:10px;border-radius:50%;border:1.5px dashed var(--line-strong);}
+  .empty-visual .icon-circle{
+    position:absolute;inset:18px;border-radius:50%;background:var(--panel);color:var(--accent-deep);
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-card);
+  }
+  .empty-visual .icon-circle svg{width:22px;height:22px;}
+  .empty-state h3{font-size:19px;margin-bottom:8px;color:var(--ink);}
+  .empty-state p{margin:0 auto 24px;font-size:14.5px;line-height:1.6;max-width:360px;}
+  .empty-state .empty-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;}
+  .empty-state button{
+    display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ink);color:var(--ink);
+    padding:11px 20px;border-radius:var(--radius-full);font-weight:700;font-size:13.5px;
+    background:none;cursor:pointer;transition:background .15s ease,color .15s ease,transform .15s ease;
+  }
+  .empty-state button svg{width:14px;height:14px;}
+  .empty-state button:hover{background:var(--ink);color:var(--bg);transform:translateY(-1px);}
+  .empty-state .empty-hint{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-faint);}
+  .empty-state .empty-hint svg{width:14px;height:14px;flex-shrink:0;}
+
+  /* ===== FOOTER (shared) ===== */
+  footer.site-footer{background:var(--bg-alt);border-top:1px solid var(--line);padding:64px 0 0;margin-top:96px;}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:48px;}
+  .footer-brand .brand{margin-bottom:14px;}
+  .footer-brand p{font-size:14px;line-height:1.65;color:var(--ink-soft);max-width:280px;margin:0 0 20px;}
+  .footer-social{display:flex;gap:10px;}
+  .footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;transition:background .15s ease, border-color .15s ease;}
+  .footer-social a:hover{background:var(--panel);border-color:var(--ink);}
+  .footer-social svg{width:15px;height:15px;color:var(--ink);}
+  .fcol h4{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:0 0 18px;}
+  .fcol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .fcol ul li a{font-size:14.5px;color:var(--ink-soft);transition:color .15s ease;}
+  .fcol ul li a:hover{color:var(--ink);}
+  .footer-bottom{padding:24px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);}
+  .footer-bottom .legal-links{display:flex;gap:20px;flex-wrap:wrap;}
+  .footer-bottom .legal-links a:hover{color:var(--ink);}
+  .lang-select{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:var(--radius-full);padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink);}
+  .lang-select svg{width:14px;height:14px;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:920px){
+    .listings-layout{grid-template-columns:1fr;}
+    .filters-sidebar{position:static;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+    .footer-brand{grid-column:1/-1;}
+  }
+  @media (max-width:860px){
+    .nav-links{position:fixed;top:80px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;gap:0;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .25s ease;}
+    .nav-links.open{max-height:320px;}
+    .nav-links a{width:100%;padding:14px 32px;border-bottom:1px solid var(--line);}
+    .nav-toggle{display:block;}
+    .host-link{display:none;}
+    .listing-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px 16px;}
+    .empty-state{padding:52px 20px;}
+    .empty-state .empty-actions{flex-direction:column;gap:16px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;animation:none !important;}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <div class="wrap navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      </span>
+      <span class="brand-name">Uzbek Rentals</span>
+    </a>
+
+    <nav id="navLinks" class="nav-links">
+      <a href="listings.html" class="current">Listings</a>
+      <a href="messages.html">Messages</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="index.html#list" class="host-link">Become a host</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>
+      </button>
+      <a href="auth.html" class="menu-pill" aria-label="Log in or sign up">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="wrap">
+    <span class="eyebrow-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      Browse listings
+    </span>
+    <h1 style="margin-top:16px;">Find your next home or ride</h1>
+    <p>Filter by type, city, price, and verification status to find a listing from a host you can trust.</p>
+  </div>
+</section>
+
+<section class="listings-page">
+  <div class="wrap listings-layout">
+
+    <aside class="filters-sidebar" aria-label="Filter listings">
+      <div class="filters-head">
+        <h2>Filters</h2>
+        <button class="clear-filters" id="clearFilters" type="button">Clear all</button>
+      </div>
+
+      <div class="filter-section">
+        <span class="filter-label">Property type</span>
+        <div class="type-toggle" role="group" aria-label="Property type">
+          <button type="button" id="typeHome" class="active" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+            Home
+          </button>
+          <button type="button" id="typeCar" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l2-6a2 2 0 012-2h10a2 2 0 012 2l2 6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 13h18v4H3z"/></svg>
+            Car
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <span class="filter-label">City</span>
+        <div class="select-wrap">
+          <select id="cityFilter">
+            <option value="all">All cities</option>
+            <option value="Brooklyn, NY">Brooklyn, NY</option>
+            <option value="Sacramento, CA">Sacramento, CA</option>
+            <option value="Seattle, WA">Seattle, WA</option>
+            <option value="Denver, CO">Denver, CO</option>
+            <option value="Chicago, IL">Chicago, IL</option>
+            <option value="Philadelphia, PA">Philadelphia, PA</option>
+          </select>
+          <svg class="chev-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <span class="filter-label">Price range</span>
+        <div class="price-values">
+          <span class="val"><span id="priceMinLabel">$0</span> <span class="sep">–</span> <span id="priceMaxLabel">$250</span></span>
+        </div>
+        <div class="range-slider">
+          <div class="range-track"></div>
+          <div class="range-track-fill" id="rangeFill"></div>
+          <input type="range" id="priceMin" min="0" max="250" step="5" value="0" aria-label="Minimum price">
+          <input type="range" id="priceMax" min="0" max="250" step="5" value="250" aria-label="Maximum price">
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <label class="check-row">
+          <input type="checkbox" id="verifiedOnly">
+          <span class="check-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+          Verified Hosts Only
+        </label>
+        <p class="check-sub">Show only ID-verified hosts and owners.</p>
+      </div>
+    </aside>
+
+    <div class="results">
+      <div class="results-head">
+        <p class="results-count"><strong id="resultCount">0</strong> listings found</p>
+        <div class="active-chips" id="activeChips"></div>
+      </div>
+
+      <div class="listing-grid" id="listingGrid">
+
+        <article class="listing-card" data-type="home" data-city="Brooklyn, NY" data-price="145" data-verified="true" onclick="location.href='listing-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/7045945/pexels-photo-7045945.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sunlit loft near Prospect Park" loading="lazy">
+            <div class="badge-stack">
+              <span class="media-badge">Guest favorite</span>
+              <span class="media-badge verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified</span>
+            </div>
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>Sunlit loft near Prospect Park</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.97</span>
+            </div>
+            <p class="card-sub">Brooklyn, NY · Entire apartment</p>
+            <p class="card-price"><strong>$145</strong> night</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="home" data-city="Sacramento, CA" data-price="210" data-verified="false" onclick="location.href='listing-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/8031873/pexels-photo-8031873.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Family house with backyard" loading="lazy">
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>Family house with backyard</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.88</span>
+            </div>
+            <p class="card-sub">Sacramento, CA · Entire house</p>
+            <p class="card-price"><strong>$210</strong> night</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="home" data-city="Sacramento, CA" data-price="120" data-verified="true" onclick="location.href='listing-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/5071177/pexels-photo-5071177.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cozy 3-Bedroom Home" loading="lazy">
+            <span class="media-badge verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified</span>
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>Cozy 3-Bedroom Home</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.88</span>
+            </div>
+            <p class="card-sub">Sacramento, CA · Entire house · 3 bed</p>
+            <p class="card-price"><strong>$120</strong> night</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="car" data-city="Seattle, WA" data-price="52" data-verified="true" onclick="location.href='car-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/34404246/pexels-photo-34404246.jpeg?auto=compress&cs=tinysrgb&w=800" alt="2021 Toyota Camry" loading="lazy">
+            <div class="badge-stack">
+              <span class="media-badge">Guest favorite</span>
+              <span class="media-badge verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified</span>
+            </div>
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>2021 Toyota Camry</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.95</span>
+            </div>
+            <p class="card-sub">Seattle, WA · Sedan · Automatic</p>
+            <p class="card-price"><strong>$52</strong> day</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="car" data-city="Seattle, WA" data-price="45" data-verified="true" onclick="location.href='car-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/6720662/pexels-photo-6720662.jpeg?auto=compress&cs=tinysrgb&w=800" alt="2022 Toyota Camry" loading="lazy">
+            <span class="media-badge verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified</span>
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>2022 Toyota Camry</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.95</span>
+            </div>
+            <p class="card-sub">Seattle, WA · Sedan · Automatic</p>
+            <p class="card-price"><strong>$45</strong> day</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="home" data-city="Denver, CO" data-price="98" data-verified="true" onclick="location.href='listing-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/6933852/pexels-photo-6933852.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Modern studio downtown" loading="lazy">
+            <span class="media-badge verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified</span>
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>Modern studio downtown</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.90</span>
+            </div>
+            <p class="card-sub">Denver, CO · Entire studio</p>
+            <p class="card-price"><strong>$98</strong> night</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="car" data-city="Chicago, IL" data-price="64" data-verified="false" onclick="location.href='car-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/14776590/pexels-photo-14776590.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Honda CR-V, AWD" loading="lazy">
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>Honda CR-V, AWD</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.82</span>
+            </div>
+            <p class="card-sub">Chicago, IL · SUV · Automatic</p>
+            <p class="card-price"><strong>$64</strong> day</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="home" data-city="Philadelphia, PA" data-price="132" data-verified="true" onclick="location.href='listing-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/6180674/pexels-photo-6180674.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cozy 2BR near the park" loading="lazy">
+            <span class="media-badge verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified</span>
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>Cozy 2BR near the park</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.91</span>
+            </div>
+            <p class="card-sub">Philadelphia, PA · Entire apartment</p>
+            <p class="card-price"><strong>$132</strong> night</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="car" data-city="Brooklyn, NY" data-price="71" data-verified="true" onclick="location.href='car-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ford Explorer, 7-seat" loading="lazy">
+            <div class="badge-stack">
+              <span class="media-badge">Guest favorite</span>
+              <span class="media-badge verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified</span>
+            </div>
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>Ford Explorer, 7-seat</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.86</span>
+            </div>
+            <p class="card-sub">Brooklyn, NY · SUV · Automatic</p>
+            <p class="card-price"><strong>$71</strong> day</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="home" data-city="Seattle, WA" data-price="118" data-verified="false" onclick="location.href='listing-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/20026002/pexels-photo-20026002.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sunny 1BR with balcony" loading="lazy">
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>Sunny 1BR with balcony</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.93</span>
+            </div>
+            <p class="card-sub">Seattle, WA · Entire apartment</p>
+            <p class="card-price"><strong>$118</strong> night</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="car" data-city="Denver, CO" data-price="89" data-verified="true" onclick="location.href='car-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/100650/pexels-photo-100650.jpeg?auto=compress&cs=tinysrgb&w=800" alt="BMW 3 Series" loading="lazy">
+            <span class="media-badge verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified</span>
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>BMW 3 Series</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.89</span>
+            </div>
+            <p class="card-sub">Denver, CO · Sedan · Automatic</p>
+            <p class="card-price"><strong>$89</strong> day</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="home" data-city="Chicago, IL" data-price="160" data-verified="true" onclick="location.href='listing-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/38615340/pexels-photo-38615340.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Loft with skyline view" loading="lazy">
+            <span class="media-badge verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified</span>
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>Loft with skyline view</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.94</span>
+            </div>
+            <p class="card-sub">Chicago, IL · Entire loft</p>
+            <p class="card-price"><strong>$160</strong> night</p>
+          </div>
+        </article>
+
+        <article class="listing-card" data-type="car" data-city="Philadelphia, PA" data-price="58" data-verified="false" onclick="location.href='car-detail.html'">
+          <div class="card-media">
+            <img src="https://images.pexels.com/photos/1638459/pexels-photo-1638459.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Jeep Wrangler" loading="lazy">
+            <button class="fav-btn" aria-label="Save listing"><svg viewBox="0 0 24 24"><path d="M12 21s-7.2-4.4-9.8-8.8C.6 8.8 2 5 6 5c2.1 0 3.6 1.2 4 2.4C10.4 6.2 11.9 5 14 5c4 0 5.4 3.8 3.8 7.2C19.2 16.6 12 21 12 21z"/></svg></button>
+          </div>
+          <div class="card-info">
+            <div class="card-row1">
+              <h3>Jeep Wrangler</h3>
+              <span class="card-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.6 6.8L12 16.9 5.8 20.4l1.6-6.8L2.2 9l6.9-.7L12 2z"/></svg>4.78</span>
+            </div>
+            <p class="card-sub">Philadelphia, PA · SUV · Manual</p>
+            <p class="card-price"><strong>$58</strong> day</p>
+          </div>
+        </article>
+
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="empty-visual">
+            <div class="ring"></div>
+            <div class="ring2"></div>
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/><path d="M8 8l5 5M13 8l-5 5"/></svg>
+            </div>
+          </div>
+          <h3>No listings match your filters</h3>
+          <p>Try widening your search — stretch the price range, pick a different city, or switch off "Verified Hosts Only" to see more.</p>
+          <div class="empty-actions">
+            <button id="emptyClear" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 12a9 9 0 1 1 2.6 6.4"/><path d="M3 21v-6h6"/></svg>
+              Clear all filters
+            </button>
+            <span class="empty-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              Every host here is part of the community
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="fcol footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
+          <span class="brand-name">Uzbek Rentals</span>
+        </a>
+        <p>A homes & cars marketplace built by and for the Uzbek community across the USA. Verified hosts, honest prices, and support that speaks your language.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4L3 11l6 2.5M21 4l-3.5 16-8-6.5M21 4l-11 9.5"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2a5 5 0 00-5 5v2H6v4h2v7h4v-7h3l1-4h-4V8a1 1 0 011-1h3z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="fcol">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="listings.html">Homes</a></li>
+          <li><a href="listings.html">Cars</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#list">Become a host</a></li>
+        </ul>
+      </div>
+
+      <div class="fcol">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="tel:+18885550199">24/7 support · +1 (888) 555-0199</a></li>
+          <li><a href="mailto:help@uzbekrentals.com">help@uzbekrentals.com</a></li>
+          <li><a href="messages.html">Live chat, in-app</a></li>
+          <li><a href="#">Trust & safety</a></li>
+        </ul>
+      </div>
+
+      <div class="fcol">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cancellation Policy</a></li>
+          <li><a href="#">Insurance & Guarantees</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Uzbek Rentals, Inc. Built for the community, by the community.</span>
+      <div class="legal-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Sitemap</a>
+      </div>
+      <div class="lang-select">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18 15 15 0 010-18z"/></svg>
+        English / O'zbek
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---- shared nav / theme behavior ---- */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  const themeToggle = document.getElementById('themeToggle');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  function currentTheme(){
+    const explicit = document.documentElement.getAttribute('data-theme');
+    if(explicit) return explicit;
+    return prefersDark.matches ? 'dark' : 'light';
+  }
+  themeToggle.setAttribute('aria-pressed', currentTheme() === 'dark');
+  themeToggle.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('ur-theme', next);
+    themeToggle.setAttribute('aria-pressed', next === 'dark');
+  });
+
+  document.querySelectorAll('.fav-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      btn.classList.toggle('saved');
+    });
+  });
+
+  /* ---- filters ---- */
+  const typeHomeBtn = document.getElementById('typeHome');
+  const typeCarBtn = document.getElementById('typeCar');
+  const cityFilter = document.getElementById('cityFilter');
+  const verifiedOnly = document.getElementById('verifiedOnly');
+  const priceMin = document.getElementById('priceMin');
+  const priceMax = document.getElementById('priceMax');
+  const priceMinLabel = document.getElementById('priceMinLabel');
+  const priceMaxLabel = document.getElementById('priceMaxLabel');
+  const rangeFill = document.getElementById('rangeFill');
+  const resultCount = document.getElementById('resultCount');
+  const activeChips = document.getElementById('activeChips');
+  const emptyState = document.getElementById('emptyState');
+  const emptyClear = document.getElementById('emptyClear');
+  const clearFiltersBtn = document.getElementById('clearFilters');
+  const cards = Array.from(document.querySelectorAll('.listing-card'));
+  const PRICE_MIN = Number(priceMin.min);
+  const PRICE_MAX = Number(priceMin.max);
+
+  const state = { type: 'home', city: 'all', verified: false };
+
+  function setType(type){
+    state.type = type;
+    typeHomeBtn.classList.toggle('active', type === 'home');
+    typeCarBtn.classList.toggle('active', type === 'car');
+    typeHomeBtn.setAttribute('aria-pressed', type === 'home');
+    typeCarBtn.setAttribute('aria-pressed', type === 'car');
+    applyFilters();
+  }
+  typeHomeBtn.addEventListener('click', () => setType('home'));
+  typeCarBtn.addEventListener('click', () => setType('car'));
+
+  cityFilter.addEventListener('change', () => {
+    state.city = cityFilter.value;
+    applyFilters();
+  });
+
+  verifiedOnly.addEventListener('change', () => {
+    state.verified = verifiedOnly.checked;
+    applyFilters();
+  });
+
+  function updateRangeUI(){
+    let lo = Number(priceMin.value);
+    let hi = Number(priceMax.value);
+    if(lo > hi){ [lo, hi] = [hi, lo]; }
+    priceMinLabel.textContent = '$' + lo;
+    priceMaxLabel.textContent = '$' + hi;
+    const loPct = ((lo - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
+    const hiPct = ((hi - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
+    rangeFill.style.left = loPct + '%';
+    rangeFill.style.width = (hiPct - loPct) + '%';
+  }
+  function handlePriceInput(){
+    if(Number(priceMin.value) > Number(priceMax.value)){
+      const tmp = priceMin.value;
+      priceMin.value = priceMax.value;
+      priceMax.value = tmp;
+    }
+    updateRangeUI();
+    applyFilters();
+  }
+  priceMin.addEventListener('input', handlePriceInput);
+  priceMax.addEventListener('input', handlePriceInput);
+
+  function applyFilters(){
+    const lo = Number(priceMin.value);
+    const hi = Number(priceMax.value);
+    let visible = 0;
+
+    cards.forEach(card => {
+      const matchesType = card.dataset.type === state.type;
+      const matchesCity = state.city === 'all' || card.dataset.city === state.city;
+      const matchesVerified = !state.verified || card.dataset.verified === 'true';
+      const price = Number(card.dataset.price);
+      const matchesPrice = price >= lo && price <= hi;
+      const show = matchesType && matchesCity && matchesVerified && matchesPrice;
+      card.classList.toggle('is-hidden', !show);
+      if(show) visible++;
+    });
+
+    resultCount.textContent = visible;
+    emptyState.style.display = visible === 0 ? 'block' : 'none';
+    renderChips(lo, hi);
+  }
+
+  function renderChips(lo, hi){
+    const chips = [];
+    chips.push({ label: state.type === 'home' ? 'Home' : 'Car', onRemove: null });
+    if(state.city !== 'all') chips.push({ label: state.city, onRemove: () => { cityFilter.value = 'all'; state.city = 'all'; applyFilters(); } });
+    if(lo > PRICE_MIN || hi < PRICE_MAX) chips.push({ label: '$' + lo + '–$' + hi, onRemove: () => { priceMin.value = PRICE_MIN; priceMax.value = PRICE_MAX; updateRangeUI(); applyFilters(); } });
+    if(state.verified) chips.push({ label: 'Verified only', onRemove: () => { verifiedOnly.checked = false; state.verified = false; applyFilters(); } });
+
+    activeChips.innerHTML = '';
+    chips.forEach(chip => {
+      const el = document.createElement('span');
+      el.className = 'chip';
+      el.innerHTML = chip.label + (chip.onRemove ? ' <button type="button" aria-label="Remove filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '');
+      if(chip.onRemove){
+        el.querySelector('button').addEventListener('click', chip.onRemove);
+      }
+      activeChips.appendChild(el);
+    });
+  }
+
+  function clearAllFilters(){
+    setType('home');
+    cityFilter.value = 'all';
+    state.city = 'all';
+    verifiedOnly.checked = false;
+    state.verified = false;
+    priceMin.value = PRICE_MIN;
+    priceMax.value = PRICE_MAX;
+    updateRangeUI();
+    applyFilters();
+  }
+  clearFiltersBtn.addEventListener('click', clearAllFilters);
+  emptyClear.addEventListener('click', clearAllFilters);
+
+  updateRangeUI();
+  applyFilters();
+</script>
+
+</body>
+</html>
